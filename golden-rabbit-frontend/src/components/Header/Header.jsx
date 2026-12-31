@@ -58,21 +58,24 @@ const Header = ({ onCartToggle }) => {
         </nav>
 
         <div className="header-actions">
-          <button
-            type="button"
-            className="account-btn"
-            title="My Account"
-            onClick={openAccount}
-            aria-expanded={isAccountOpen}
-          >
-            <User size={20} />
-          </button>
+          {/* Accounts need the backend, which isn't deployed; hidden until it is. */}
+          {import.meta.env.VITE_API_URL && !import.meta.env.VITE_API_URL.includes('localhost') && (
+            <button
+              type="button"
+              className="account-btn"
+              title="My Account"
+              onClick={openAccount}
+              aria-expanded={isAccountOpen}
+            >
+              <User size={20} />
+            </button>
+          )}
 
           <button
             type="button"
             className="cart-btn"
             onClick={openCart}
-            title="Shopping Cart"
+            title="Enquiry list"
             aria-expanded={isCartOpen}
           >
             <ShoppingCart size={20} />

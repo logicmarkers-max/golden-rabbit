@@ -345,4 +345,5 @@
   .cart-actions {
     flex-direction: column;
   }
-}
+}.checkout-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+.cart-note { font-size: 0.8rem; opacity: 0.8; margin: 0.75rem 0 0; line-height: 1.4; }

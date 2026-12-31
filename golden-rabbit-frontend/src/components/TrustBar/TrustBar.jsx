@@ -1,12 +1,12 @@
 import React from 'react';
-import { Shield, Truck, BadgePercent, Headphones } from 'lucide-react';
+import { Leaf, Store, MessageCircle, Headphones } from 'lucide-react';
 import './TrustBar.css';
 
 const items = [
-  { icon: Shield, label: 'Safety Certified', detail: 'Lab-tested crackers' },
-  { icon: Truck, label: 'Fast Delivery', detail: 'Pan-India shipping' },
-  { icon: BadgePercent, label: 'Best Prices', detail: 'Festival offers daily' },
-  { icon: Headphones, label: 'Expert Support', detail: 'We help you choose' },
+  { icon: Leaf, label: 'Green crackers', detail: 'No joined or banned crackers' },
+  { icon: Store, label: 'Licensed shop', detail: 'Skynet Crackers, Sivakasi' },
+  { icon: MessageCircle, label: 'Enquire on WhatsApp', detail: 'We confirm prices and pick-up' },
+  { icon: Headphones, label: 'Help choosing', detail: 'Tell us your budget' },
 ];
 
 const TrustBar = () => (

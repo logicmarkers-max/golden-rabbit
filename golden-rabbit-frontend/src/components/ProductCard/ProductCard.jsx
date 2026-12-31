@@ -31,7 +31,7 @@ const ProductCard = ({ product, showQuickView = false }) => {
     await new Promise(resolve => setTimeout(resolve, 300));
     
     addToCart(product, 1);
-    success(`${product.name} added to cart! 🎆`);
+    success(`${product.name} added to your enquiry list 🎆`);
     setIsAddingToCart(false);
   }, [addToCart, product, success]);
 
@@ -248,7 +248,7 @@ const ProductCard = ({ product, showQuickView = false }) => {
                 disabled={isAddingToCart}
               >
                 <ShoppingCart size={16} />
-                {isAddingToCart ? 'Adding...' : 'Add to Cart'}
+                {isAddingToCart ? 'Adding...' : 'Add to enquiry'}
               </button>
             )}
           </div>

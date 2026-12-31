@@ -35,6 +35,14 @@ const Cart = ({ isOpen, onClose }) => {
   const tax = subtotal * TAX_RATE;
   const total = cartTotalWithTax;
 
+  // No online checkout: online sale of crackers is restricted in India. The list goes to
+  // the shop on WhatsApp as an enquiry, and the shop confirms prices and pick-up.
+  const enquiryUrl = () => {
+    const lines = cartItems.map((item) => `- ${item.name} x ${item.quantity}`);
+    const text = ['Hi Golden Rabbit, I would like to enquire about:', ...lines, '', `Estimated total: ${formatPrice(total)}`].join('\n');
+    return `https://wa.me/918489222828?text=${encodeURIComponent(text)}`;
+  };
+
   if (!isOpen) return null;
 
   return (
@@ -43,12 +51,12 @@ const Cart = ({ isOpen, onClose }) => {
         className="cart-sidebar"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label="Shopping cart"
+        aria-label="Enquiry list"
       >
         <div className="cart-header">
           <h2>
             <ShoppingCart className="cart-icon" />
-            Shopping Cart ({cartItemCount})
+            Enquiry list ({cartItemCount})
           </h2>
           <button className="close-button" onClick={onClose}>
             <X />
@@ -59,8 +67,8 @@ const Cart = ({ isOpen, onClose }) => {
           {cartItems.length === 0 ? (
             <div className="empty-cart">
               <ShoppingCart className="empty-cart-icon" />
-              <h3>Your cart is empty</h3>
-              <p>Add some spectacular fireworks to get started!</p>
+              <h3>Your list is empty</h3>
+              <p>Add crackers to your list, then send it to us on WhatsApp.</p>
             </div>
           ) : (
             <>
@@ -131,19 +139,23 @@ const Cart = ({ isOpen, onClose }) => {
                   <span>{formatPrice(tax)}</span>
                 </div>
                 <div className="summary-row total-row">
-                  <span>Total:</span>
+                  <span>Estimated total:</span>
                   <span>{formatPrice(total)}</span>
                 </div>
               </div>
 
               <div className="cart-actions">
                 <button className="clear-cart-btn" onClick={clearCart}>
-                  Clear Cart
+                  Clear list
                 </button>
-                <button className="checkout-btn">
-                  Proceed to Checkout
-                </button>
+                <a className="checkout-btn" href={enquiryUrl()} target="_blank" rel="noopener noreferrer">
+                  Send enquiry on WhatsApp
+                </a>
               </div>
+              <p className="cart-note">
+                This is an enquiry, not an order. The shop confirms prices and pick-up on WhatsApp.
+                Burst crackers outdoors, with an adult nearby.
+              </p>
             </>
           )}
         </div>

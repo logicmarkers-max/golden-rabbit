@@ -41,7 +41,7 @@ const Hero = () => {
     <section className="hero" id="home">
       <div className="hero-container">
         <div className="hero-content">
-          <p className="hero-badge">✨ Premium Diwali Collection 2026</p>
+          <p className="hero-badge">✨ Deepavali 2027 collection</p>
           <h1 className="hero-title">
             Welcome to <span className="gradient-text">Golden Rabbit</span>
             <br />
@@ -50,32 +50,32 @@ const Hero = () => {
 
           <p className="hero-subtitle">
             Experience the magic of celebrations with our premium collection of
-            eco-friendly crackers. Safe, vibrant, and unforgettable moments await!
+            green crackers from Sivakasi. Make a list, send it to us on WhatsApp, and we'll confirm prices and pick-up.
           </p>
 
           <div className="hero-actions">
             <button type="button" className="cta-primary" onClick={() => scrollTo('products')}>
-              <span>Shop Now</span>
-              <span>🛒</span>
-            </button>
-            <button type="button" className="cta-secondary" onClick={() => scrollTo('categories')}>
+              <span>See the crackers</span>
               <span>🎆</span>
-              <span>Browse Categories</span>
             </button>
+            <a className="cta-secondary" href="https://wa.me/918489222828?text=Hi%20Golden%20Rabbit%2C%20I%27d%20like%20to%20know%20more%20about%20your%20crackers." target="_blank" rel="noopener noreferrer">
+              <span>💬</span>
+              <span>Ask on WhatsApp</span>
+            </a>
           </div>
 
           <div className="hero-stats">
             <div className="stat">
-              <span className="stat-number">10K+</span>
-              <span className="stat-label">Happy Customers</span>
+              <span className="stat-number">Green</span>
+              <span className="stat-label">Crackers only</span>
             </div>
             <div className="stat">
-              <span className="stat-number">500+</span>
-              <span className="stat-label">Products</span>
+              <span className="stat-number">Sivakasi</span>
+              <span className="stat-label">Direct from the source</span>
             </div>
             <div className="stat">
-              <span className="stat-number">15+</span>
-              <span className="stat-label">Years Experience</span>
+              <span className="stat-number">WhatsApp</span>
+              <span className="stat-label">Enquire, then collect</span>
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ const Hero = () => {
                 className="hero-featured-cta"
                 onClick={() => scrollTo('products')}
               >
-                Shop featured deals
+                See featured crackers
               </button>
             </div>
           )}
